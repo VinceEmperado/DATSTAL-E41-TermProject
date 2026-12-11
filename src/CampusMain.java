@@ -5,10 +5,10 @@ import java.util.Scanner;
 public class CampusMain {
     static Scanner scanner = new  Scanner(System.in);
 
-    // [ADDED] default map file for menu choice 1
+    //default map file for menu choice 1
     static final String DEFAULT_FILE = "src/map.txt";
 
-    // [ADDED] reads one line, or returns "" if the input has ended
+    //reads one line, or returns "" if the input has ended
     public static String readLine() {
         if (scanner.hasNextLine()) {
             return scanner.nextLine().trim();
@@ -17,15 +17,13 @@ public class CampusMain {
     }
 
     public static int readInt(Scanner scanner) {
-        // [CHANGED] was: return Integer.parseInt(scanner.nextLine().trim());
-        // That crashed on non-numbers and when the input ended.
         if (!scanner.hasNextLine()) {
-            return 4;       // [ADDED] input ended: quit
+            return 4;       //input ended: quit
         }
         try {
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
-            return -1;      // [ADDED] not a number: handled by default case
+            return -1;      // handled by default case
         }
     }
 
@@ -47,25 +45,24 @@ public class CampusMain {
             switch (choice) {
                 case 1:
                     System.out.println();
-                    // [CHANGED] was: String filename = "src/map.txt";
-                    // Now it asks for the file name (Enter = default file).
+                    // asks for the file name (Enter = default file).
                     System.out.print("Map file (Enter for "
                             + DEFAULT_FILE + "): ");
                     String filename = readLine();
                     if (filename.isEmpty()) {
                         filename = DEFAULT_FILE;
                     }
-                    // [ADDED] load into a fresh graph, so loading twice works
+                    //  load into a fresh graph, so loading twice works
                     Graph fresh = new Graph();
                     try {
                         System.out.println("Reading map file: "
                                 + filename + "...");
                         System.out.println("Building the campus graph...");
 
-                        // [CHANGED] was: Campus.load(filename, Campus.graph);
+                        // CHANGED was: Campus.load(filename, Campus.graph);
                         Campus.load(filename, fresh);
 
-                        // [ADDED] keep the new graph only if the load worked
+                        //keep the new graph only if the load worked
                         Campus.graph = fresh;
 
                         System.out.println("Map file successfully read.");
@@ -74,17 +71,15 @@ public class CampusMain {
                     } catch (FileNotFoundException e) {
                         System.out.println("Error: file " + filename
                                 + " not found.");
-                        // [CHANGED] was: return;  (it closed the program)
+                        // CHANGED was: return;  (it closed the program)
                         break;
                     } catch (IllegalArgumentException e) {
                         System.out.println("Error in map file: "
                                 + e.getMessage());
-                        // [CHANGED] was: return;  (it closed the program)
                         break;
                     } catch (IOException e) {
                         System.out.println("Error in reading file: "
                                 + e.getMessage());
-                        // [CHANGED] was: return;  (it closed the program)
                         break;
                     }
 
@@ -104,18 +99,16 @@ public class CampusMain {
 
                 case 2:
                     System.out.println();
-                    // [CHANGED] was: Campus.main();  (it printed the graph)
+                    // CHANGED was: Campus.main();  (it printed the graph)
                     showPlaces();
                     break;
                 case 3:
-                    // [CHANGED] was: // TO DO  (with no break, so it fell
-                    // into case 4 and closed the program)
                     findPath();
                     break;
                 case 4:
                     running = false;
-                    break;      // [ADDED]
-                default:        // [ADDED] bad menu input
+                    break;
+                default:        // ADDED error/bad menu input
                     System.out.println("Please enter 1, 2, 3 or 4.");
             }
         }
@@ -133,7 +126,7 @@ public class CampusMain {
         }
     }
 
-    // ===== [ADDED] menu choice 3: find a path (BFS) =====
+    // ===== find a path (BFS) =====
     private static void findPath() {
         Graph graph = Campus.graph;
         if (graph.placeCount() == 0) {
