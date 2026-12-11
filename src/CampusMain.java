@@ -34,7 +34,7 @@ public class CampusMain {
 
         while (running) {
             System.out.println("============================="
-                    + " CAMPUS MAP CHECKER ============================");
+                    + " CAMPUS MAP FINDER ============================");
             System.out.println("1. Load the map file");
             // NOTE: Sort this to A-Z order pa
             System.out.println("2. Show all places");
@@ -58,7 +58,8 @@ public class CampusMain {
                     // [ADDED] load into a fresh graph, so loading twice works
                     Graph fresh = new Graph();
                     try {
-                        System.out.println("Reading map file: " + filename + "...");
+                        System.out.println("Reading map file: "
+                                + filename + "...");
                         System.out.println("Building the campus graph...");
 
                         // [CHANGED] was: Campus.load(filename, Campus.graph);
@@ -87,8 +88,6 @@ public class CampusMain {
                         break;
                     }
 
-                    //Show Graph (can be removed if not needed to show the graph)
-
                     System.out.println("Load complete.");
 
                     System.out.println();
@@ -103,9 +102,6 @@ public class CampusMain {
 
                     break;
 
-                    //Original Use: Delete Show Graph and uncomment to go back to not showing Graph
-                    //System.out.println("Load complete.");
-                    //break;
                 case 2:
                     System.out.println();
                     // [CHANGED] was: Campus.main();  (it printed the graph)
