@@ -70,8 +70,11 @@ space. Spaces inside a name are written as underscores:
 
 ## Who wrote each part
 
-| Student                     | Part                                                                    |
-|-----------------------------|-------------------------------------------------------------------------|
-| Paragas, Nash Breann C.     | PlaceList.java (array/list, insertion sort, linear search), CampusMain.java (main menu and error messages) |
-| Emperado, Vince Delphine C. | IntQueue.java and BFS in Graph.findPath()                               |
-| Tiu, Matthew Gabriel S.     | Graph.java, Campus.java (graph and file reader) and map.txt             |
+| Part                                                   | Written by                                                       |
+|--------------------------------------------------------|------------------------------------------------------------------|
+| CampusMain.java (main menu and error messages)         | Paragas, Nash Breann C.                                          |
+| Campus.java (reads map.txt and builds the graph)       | Emperado, Vince Delphine C.                                      |
+| Graph.java (graph and BFS)                             | Paragas, Nash Breann C.; Emperado, Vince Delphine C.; Tiu, Matthew Gabriel S. |
+| IntQueue.java (queue used by BFS)                      | Paragas, Nash Breann C.                                          |
+| PlaceList.java (array/list, insertion sort, linear search) | Paragas, Nash Breann C.                                      |
+| map.txt (campus map)                                   | Emperado, Vince Delphine C.; Tiu, Matthew Gabriel S.             |
