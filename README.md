@@ -70,12 +70,8 @@ space. Spaces inside a name are written as underscores:
 
 ## Who wrote each part
 
-| Student | Part                                                       |
-|---------|------------------------------------------------------------|
-| ___     | PlaceList.java (array/list, insertion sort, linear search) |
-| ___     | IntQueue.java and BFS in Graph.findPath()                  |
-| ___     | Graph.java and Campus.java (graph and file reader)         |
-| ___     | CampusMain.java (main menu and error messages)             |
-| ___     | map.txt (campus map)                                       |
-
-All team members tested the program and wrote the report.
+| Student                     | Part                                                                    |
+|-----------------------------|-------------------------------------------------------------------------|
+| Paragas, Nash Breann C.     | PlaceList.java (array/list, insertion sort, linear search), CampusMain.java (main menu and error messages) |
+| Emperado, Vince Delphine C. | IntQueue.java and BFS in Graph.findPath()                               |
+| Tiu, Matthew Gabriel S.     | Graph.java, Campus.java (graph and file reader) and map.txt             |
