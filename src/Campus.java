@@ -22,7 +22,6 @@ public class Campus {
                 }
                 String[] parts = line.split("\\s+");
                 if (parts.length != 2) {
-                    // [CHANGED] wrapped to fit 80 columns (same message)
                     throw new IllegalArgumentException("Line " + lineNumber
                             + " error: Places must be formatted as "
                             + "Place1 Place2");
@@ -32,7 +31,6 @@ public class Campus {
                             + "to itself. Error at line " + lineNumber + ".");
                 }
                 if (!graph.addRoad(parts[0], parts[1])) {
-                    // [CHANGED] wrapped to fit 80 columns (same message)
                     throw new IllegalArgumentException("Duplicate road at line "
                             + lineNumber + ".");
                 }
